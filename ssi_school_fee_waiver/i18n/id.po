@@ -8,7 +8,8 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-11-03 00:00+0000\n"
 "Last-Translator: \n"
-"Language-Team: \n"
+"Language-Team: Indonesian <https://tutur.undagi.io/projects/ssi-school-fee-"
+"waiver-14/ssi_school_fee_waiver/id/>\n"
 "Language: id\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -116,7 +117,10 @@ msgstr "Jumlah Diberi Keringanan"
 msgid ""
 "Amount actually waived for this schedule line. Filled by the deduction "
 "document, a later module out of this item's scope; always zero until then."
-msgstr "Jumlah yang benar-benar diberi keringanan untuk baris jadwal ini. Diisi oleh dokumen potongan, modul lanjutan di luar lingkup item ini; selalu nol sampai saat itu."
+msgstr ""
+"Jumlah yang benar-benar diberi keringanan untuk baris jadwal ini. Diisi oleh "
+"dokumen potongan, modul lanjutan di luar lingkup item ini; selalu nol sampai "
+"saat itu."
 
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,help:ssi_school_fee_waiver.field_school_fee_waiver_schedule__amount_planned
@@ -124,7 +128,11 @@ msgid ""
 "Amount this schedule line plans to waive: the Line's Percentage of Base "
 "Amount, its Fixed Amount, or the full Base Amount, capped at the Line's Max "
 "Amount when that ceiling is above zero, and never above Base Amount."
-msgstr "Jumlah yang direncanakan baris jadwal ini untuk diberi keringanan: Persentase Baris dari Jumlah Dasar, Jumlah Tetapnya, atau seluruh Jumlah Dasar, dibatasi pada Jumlah Maksimum Baris bila batas itu di atas nol, dan tidak pernah melebihi Jumlah Dasar."
+msgstr ""
+"Jumlah yang direncanakan baris jadwal ini untuk diberi keringanan: "
+"Persentase Baris dari Jumlah Dasar, Jumlah Tetapnya, atau seluruh Jumlah "
+"Dasar, dibatasi pada Jumlah Maksimum Baris bila batas itu di atas nol, dan "
+"tidak pernah melebihi Jumlah Dasar."
 
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,help:ssi_school_fee_waiver.field_school_fee_waiver__approval_template_id
@@ -181,14 +189,22 @@ msgid ""
 "the linked payment term's detail lines matching the Line's Product, or its "
 "Product Category when the Line targets one. Detail lines marked Voided are "
 "always excluded. Zero when no payment term is linked."
-msgstr "Jumlah penagihan yang menjadi sasaran Perhitungan baris jadwal ini: total baris detail termin pembayaran tertaut yang cocok dengan Produk pada Baris, atau Kategori Produknya bila Baris menyasar kategori. Baris detail yang ditandai Dialihkan selalu dikecualikan. Nol bila tidak ada termin pembayaran yang tertaut."
+msgstr ""
+"Jumlah penagihan yang menjadi sasaran Perhitungan baris jadwal ini: total "
+"baris detail termin pembayaran tertaut yang cocok dengan Produk pada Baris, "
+"atau Kategori Produknya bila Baris menyasar kategori. Baris detail yang "
+"ditandai Dialihkan selalu dikecualikan. Nol bila tidak ada termin pembayaran "
+"yang tertaut."
 
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,help:ssi_school_fee_waiver.field_school_fee_waiver__line_ids
 msgid ""
 "Billing components covered by this waiver, and how much of each is waived. "
 "At least one line is expected before this waiver is confirmed."
-msgstr "Komponen penagihan yang dicakup keringanan ini, dan berapa banyak yang diberi keringanan dari masing-masing. Setidaknya satu baris diharapkan ada sebelum keringanan ini dikonfirmasi."
+msgstr ""
+"Komponen penagihan yang dicakup keringanan ini, dan berapa banyak yang "
+"diberi keringanan dari masing-masing. Setidaknya satu baris diharapkan ada "
+"sebelum keringanan ini dikonfirmasi."
 
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,help:ssi_school_fee_waiver.field_school_fee_waiver__source_type
@@ -196,7 +212,10 @@ msgid ""
 "Billing source this waiver is billed against. This module only registers "
 "Enrollment -- extension modules add further values with ``selection_add`` "
 "and override the ``_get_source_*`` hooks to match."
-msgstr "Sumber penagihan yang menjadi dasar penagihan keringanan ini. Modul ini hanya mendaftarkan Pendaftaran -- modul ekstensi menambahkan nilai lain dengan ``selection_add`` dan menimpa hook ``_get_source_*`` agar sesuai."
+msgstr ""
+"Sumber penagihan yang menjadi dasar penagihan keringanan ini. Modul ini "
+"hanya mendaftarkan Pendaftaran -- modul ekstensi menambahkan nilai lain "
+"dengan ``selection_add`` dan menimpa hook ``_get_source_*`` agar sesuai."
 
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,field_description:ssi_school_fee_waiver.field_school_fee_waiver__approve_ok
@@ -277,9 +296,10 @@ msgstr "Dibatalkan"
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,help:ssi_school_fee_waiver.field_school_fee_waiver_line__max_amount
 msgid ""
-"Ceiling this line may waive in a single term. Zero means there is no "
-"ceiling."
-msgstr "Batas maksimum yang boleh diberi keringanan baris ini dalam satu termin. Nol berarti tidak ada batas."
+"Ceiling this line may waive in a single term. Zero means there is no ceiling."
+msgstr ""
+"Batas maksimum yang boleh diberi keringanan baris ini dalam satu termin. Nol "
+"berarti tidak ada batas."
 
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,field_description:ssi_school_fee_waiver.field_school_fee_waiver_reason__code
@@ -376,14 +396,18 @@ msgstr "Mata Uang"
 msgid ""
 "Currency Fixed Amount and Max Amount are expressed in, following the "
 "waiver's Company Currency."
-msgstr "Mata uang yang dipakai Jumlah Tetap dan Jumlah Maksimum, mengikuti Mata Uang Perusahaan milik keringanan."
+msgstr ""
+"Mata uang yang dipakai Jumlah Tetap dan Jumlah Maksimum, mengikuti Mata Uang "
+"Perusahaan milik keringanan."
 
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,help:ssi_school_fee_waiver.field_school_fee_waiver_schedule__currency_id
 msgid ""
 "Currency the Base Amount, Amount Planned, and Amount Realized fields are "
 "expressed in, following the waiver's Company Currency."
-msgstr "Mata uang yang dipakai field Jumlah Dasar, Jumlah Direncanakan, dan Jumlah Terealisasi, mengikuti Mata Uang Perusahaan milik keringanan."
+msgstr ""
+"Mata uang yang dipakai field Jumlah Dasar, Jumlah Direncanakan, dan Jumlah "
+"Terealisasi, mengikuti Mata Uang Perusahaan milik keringanan."
 
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,field_description:ssi_school_fee_waiver.field_school_fee_waiver__date
@@ -396,7 +420,9 @@ msgstr "Tanggal"
 msgid ""
 "Date this waiver is due to take effect: the linked payment term's Estimated "
 "Due Date."
-msgstr "Tanggal keringanan ini dijadwalkan berlaku: Perkiraan Tanggal Jatuh Tempo dari termin pembayaran tertaut."
+msgstr ""
+"Tanggal keringanan ini dijadwalkan berlaku: Perkiraan Tanggal Jatuh Tempo "
+"dari termin pembayaran tertaut."
 
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,field_description:ssi_school_fee_waiver.field_school_enrollment__display_name
@@ -414,13 +440,17 @@ msgstr "Nama Tampilan"
 msgid ""
 "Display order of the fee waiver reason. Lower values appear first in the "
 "list."
-msgstr "Urutan tampilan alasan keringanan biaya. Nilai lebih kecil muncul lebih dulu dalam daftar."
+msgstr ""
+"Urutan tampilan alasan keringanan biaya. Nilai lebih kecil muncul lebih dulu "
+"dalam daftar."
 
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,help:ssi_school_fee_waiver.field_school_fee_waiver_type__sequence
 msgid ""
 "Display order of the fee waiver type. Lower values appear first in the list."
-msgstr "Urutan tampilan jenis keringanan biaya. Nilai lebih kecil muncul lebih dulu dalam daftar."
+msgstr ""
+"Urutan tampilan jenis keringanan biaya. Nilai lebih kecil muncul lebih dulu "
+"dalam daftar."
 
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,help:ssi_school_fee_waiver.field_school_fee_waiver__done_ok
@@ -440,12 +470,31 @@ msgstr "Draf"
 
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,help:ssi_school_fee_waiver.field_school_enrollment__amount_fee_waiver
+#, fuzzy
+#| msgid ""
+#| "Effective fee waiver of this enrollment: Fee Waiver Deducted plus Fee "
+#| "Waiver Not Yet Deducted. The unrealized remainder of a partially deducted "
+#| "schedule is not counted, because it is billed to the student, so this "
+#| "amount can be lower than the sum of Fee Waiver Amount of the payment "
+#| "terms."
 msgid ""
-"Effective fee waiver of this enrollment: Fee Waiver Deducted plus Fee Waiver"
-" Not Yet Deducted. The unrealized remainder of a partially deducted schedule"
-" is not counted, because it is billed to the student, so this amount can be "
-"lower than the sum of Fee Waiver Amount of the payment terms."
-msgstr "Keringanan biaya efektif dari pendaftaran ini: Keringanan Biaya Terpotong ditambah Keringanan Biaya Belum Terpotong. Sisa jadwal yang terpotong sebagian dan belum terealisasi tidak dihitung, karena ditagihkan kepada siswa, sehingga jumlah ini bisa lebih rendah daripada total Jumlah Keringanan Biaya pada termin pembayaran."
+"Effective fee waiver of this enrollment: the sum of Fee Waiver Reduction of "
+"the payment terms. The unrealized remainder of a partially deducted schedule "
+"is not counted, because it is billed to the student, so this amount can be "
+"lower than the sum of Fee Waiver Planned of the payment terms."
+msgstr ""
+"Keringanan biaya efektif dari pendaftaran ini: Keringanan Biaya Terpotong "
+"ditambah Keringanan Biaya Belum Terpotong. Sisa jadwal yang terpotong "
+"sebagian dan belum terealisasi tidak dihitung, karena ditagihkan kepada "
+"siswa, sehingga jumlah ini bisa lebih rendah daripada total Jumlah "
+"Keringanan Biaya pada termin pembayaran."
+
+#. module: ssi_school_fee_waiver
+#: model:ir.model.fields,help:ssi_school_fee_waiver.field_school_enrollment_payment_term__fee_waiver_amount_reduction
+msgid ""
+"Effective fee waiver of this payment term: Fee Waiver Deducted plus Fee "
+"Waiver Deduction Pending. Zero for a cancelled or voided payment term."
+msgstr ""
 
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,field_description:ssi_school_fee_waiver.field_school_fee_waiver__date_end
@@ -465,7 +514,11 @@ msgid ""
 "Student. Required when Billing Source is Enrollment -- enforced by "
 "``_check_billing_source``, not by this field itself, so an extension "
 "module's own billing source is not forced to also be a required field."
-msgstr "Pendaftaran yang menjadi dasar penagihan keringanan ini. Harus milik Siswa terpilih. Wajib diisi bila Sumber Penagihan adalah Pendaftaran -- ditegakkan oleh ``_check_billing_source``, bukan oleh field ini sendiri, sehingga sumber penagihan milik modul ekstensi tidak ikut dipaksa menjadi field wajib."
+msgstr ""
+"Pendaftaran yang menjadi dasar penagihan keringanan ini. Harus milik Siswa "
+"terpilih. Wajib diisi bila Sumber Penagihan adalah Pendaftaran -- ditegakkan "
+"oleh ``_check_billing_source``, bukan oleh field ini sendiri, sehingga "
+"sumber penagihan milik modul ekstensi tidak ikut dipaksa menjadi field wajib."
 
 #. module: ssi_school_fee_waiver
 #: model:ir.ui.menu,name:ssi_school_fee_waiver.menu_school_fee_waiver
@@ -475,12 +528,6 @@ msgstr "Pendaftaran yang menjadi dasar penagihan keringanan ini. Harus milik Sis
 #: model_terms:ir.ui.view,arch_db:ssi_school_fee_waiver.school_enrollment_view_form
 msgid "Fee Waiver"
 msgstr "Keringanan Biaya"
-
-#. module: ssi_school_fee_waiver
-#: model:ir.model.fields,field_description:ssi_school_fee_waiver.field_school_enrollment__amount_fee_waiver
-#: model:ir.model.fields,field_description:ssi_school_fee_waiver.field_school_enrollment_payment_term__fee_waiver_amount
-msgid "Fee Waiver Amount"
-msgstr "Jumlah Keringanan Biaya"
 
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,field_description:ssi_school_fee_waiver.field_school_enrollment__amount_fee_waiver_deducted
@@ -496,8 +543,17 @@ msgstr "Keringanan Biaya Terpotong (Rencana)"
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,field_description:ssi_school_fee_waiver.field_school_enrollment__amount_fee_waiver_undeducted
 #: model:ir.model.fields,field_description:ssi_school_fee_waiver.field_school_enrollment_payment_term__fee_waiver_amount_undeducted
-msgid "Fee Waiver Not Yet Deducted"
-msgstr "Keringanan Biaya Belum Terpotong"
+#, fuzzy
+#| msgid "Fee Waiver Deducted"
+msgid "Fee Waiver Deduction Pending"
+msgstr "Keringanan Biaya Terpotong"
+
+#. module: ssi_school_fee_waiver
+#: model:ir.model.fields,field_description:ssi_school_fee_waiver.field_school_enrollment_payment_term__fee_waiver_amount
+#, fuzzy
+#| msgid "Fee Waiver Deducted (Planned)"
+msgid "Fee Waiver Planned"
+msgstr "Keringanan Biaya Terpotong (Rencana)"
 
 #. module: ssi_school_fee_waiver
 #: model:res.groups,name:ssi_school_fee_waiver.school_fee_waiver_reason_group
@@ -509,6 +565,14 @@ msgstr "Alasan Keringanan Biaya"
 #: model:ir.ui.menu,name:ssi_school_fee_waiver.school_fee_waiver_reason_menu
 msgid "Fee Waiver Reasons"
 msgstr "Alasan Keringanan Biaya"
+
+#. module: ssi_school_fee_waiver
+#: model:ir.model.fields,field_description:ssi_school_fee_waiver.field_school_enrollment__amount_fee_waiver
+#: model:ir.model.fields,field_description:ssi_school_fee_waiver.field_school_enrollment_payment_term__fee_waiver_amount_reduction
+#, fuzzy
+#| msgid "Fee Waiver Deducted"
+msgid "Fee Waiver Reduction"
+msgstr "Keringanan Biaya Terpotong"
 
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,field_description:ssi_school_fee_waiver.field_school_enrollment_payment_term__fee_waiver_schedule_ids
@@ -534,24 +598,38 @@ msgstr "Keringanan Biaya"
 
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,help:ssi_school_fee_waiver.field_school_enrollment__amount_fee_waiver_deducted
+#, fuzzy
+#| msgid ""
+#| "Fee waiver already deducted from the invoices: the sum of Fee Waiver "
+#| "Deducted of the counted payment terms."
 msgid ""
 "Fee waiver already deducted from the invoices: the sum of Fee Waiver "
-"Deducted of the counted payment terms."
-msgstr "Keringanan biaya yang sudah dipotong dari faktur: total Keringanan Biaya Terpotong dari termin pembayaran yang dihitung."
+"Deducted of the payment terms."
+msgstr ""
+"Keringanan biaya yang sudah dipotong dari faktur: total Keringanan Biaya "
+"Terpotong dari termin pembayaran yang dihitung."
 
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,help:ssi_school_fee_waiver.field_school_enrollment_payment_term__fee_waiver_amount_deducted
+#, fuzzy
+#| msgid ""
+#| "Fee waiver already deducted: the sum of Amount Realized of Realized "
+#| "schedule lines."
 msgid ""
-"Fee waiver already deducted: the sum of Amount Realized of Realized schedule"
-" lines."
-msgstr "Keringanan biaya yang sudah dipotong: total Jumlah Terealisasi dari baris jadwal berstatus Terealisasi."
+"Fee waiver already deducted: the sum of Amount Realized of Realized schedule "
+"lines. Zero for a cancelled or voided payment term."
+msgstr ""
+"Keringanan biaya yang sudah dipotong: total Jumlah Terealisasi dari baris "
+"jadwal berstatus Terealisasi."
 
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,help:ssi_school_fee_waiver.field_school_fee_waiver_schedule__waiver_id
 msgid ""
 "Fee waiver of the linked Line, kept as a stored column so this model's own "
 "domains and record rules do not have to traverse through Line."
-msgstr "Keringanan biaya dari Baris tertaut, disimpan sebagai kolom tersimpan agar domain dan aturan record model ini tidak perlu menelusuri melalui Baris."
+msgstr ""
+"Keringanan biaya dari Baris tertaut, disimpan sebagai kolom tersimpan agar "
+"domain dan aturan record model ini tidak perlu menelusuri melalui Baris."
 
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,help:ssi_school_fee_waiver.field_school_enrollment_payment_term__fee_waiver_schedule_ids
@@ -560,17 +638,31 @@ msgstr "Baris jadwal keringanan biaya yang menyasar termin pembayaran ini."
 
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,help:ssi_school_fee_waiver.field_school_enrollment_payment_term__fee_waiver_amount_undeducted
+#, fuzzy
+#| msgid ""
+#| "Fee waiver still waiting for deduction: the sum of Amount Planned of "
+#| "Scheduled schedule lines whose waiver is Running or Finished."
 msgid ""
 "Fee waiver still waiting for deduction: the sum of Amount Planned of "
-"Scheduled schedule lines whose waiver is Running or Finished."
-msgstr "Keringanan biaya yang masih menunggu potongan: total Jumlah Direncanakan dari baris jadwal berstatus Terjadwal yang keringanannya Berjalan atau Selesai."
+"Scheduled schedule lines whose waiver is Running or Finished. Zero for a "
+"cancelled or voided payment term."
+msgstr ""
+"Keringanan biaya yang masih menunggu potongan: total Jumlah Direncanakan "
+"dari baris jadwal berstatus Terjadwal yang keringanannya Berjalan atau "
+"Selesai."
 
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,help:ssi_school_fee_waiver.field_school_enrollment__amount_fee_waiver_undeducted
+#, fuzzy
+#| msgid ""
+#| "Fee waiver still waiting for deduction: the sum of Fee Waiver Not Yet "
+#| "Deducted of the counted payment terms."
 msgid ""
-"Fee waiver still waiting for deduction: the sum of Fee Waiver Not Yet "
-"Deducted of the counted payment terms."
-msgstr "Keringanan biaya yang masih menunggu potongan: total Keringanan Biaya Belum Terpotong dari termin pembayaran yang dihitung."
+"Fee waiver still waiting for deduction: the sum of Fee Waiver Deduction "
+"Pending of the payment terms."
+msgstr ""
+"Keringanan biaya yang masih menunggu potongan: total Keringanan Biaya Belum "
+"Terpotong dari termin pembayaran yang dihitung."
 
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,help:ssi_school_fee_waiver.field_school_fee_waiver_line__waiver_id
@@ -580,9 +672,12 @@ msgstr "Keringanan biaya tempat baris ini berada."
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,help:ssi_school_fee_waiver.field_school_fee_waiver__date_start
 msgid ""
-"First date a payment term must fall on or after to be covered, when Coverage"
-" is Multiple Payment Terms. Empty means no lower bound."
-msgstr "Tanggal paling awal yang harus dijangkau sebuah termin pembayaran agar tercakup, bila Cakupan adalah Beberapa Termin Pembayaran. Kosong berarti tanpa batas bawah."
+"First date a payment term must fall on or after to be covered, when Coverage "
+"is Multiple Payment Terms. Empty means no lower bound."
+msgstr ""
+"Tanggal paling awal yang harus dijangkau sebuah termin pembayaran agar "
+"tercakup, bila Cakupan adalah Beberapa Termin Pembayaran. Kosong berarti "
+"tanpa batas bawah."
 
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,field_description:ssi_school_fee_waiver.field_school_fee_waiver_line__amount_fixed
@@ -595,7 +690,9 @@ msgstr "Jumlah Tetap"
 msgid ""
 "Fixed amount waived by this line. Only relevant when Computation is Fixed "
 "Amount."
-msgstr "Jumlah tetap yang diberi keringanan oleh baris ini. Hanya relevan bila Perhitungan adalah Jumlah Tetap."
+msgstr ""
+"Jumlah tetap yang diberi keringanan oleh baris ini. Hanya relevan bila "
+"Perhitungan adalah Jumlah Tetap."
 
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,field_description:ssi_school_fee_waiver.field_school_fee_waiver__message_follower_ids
@@ -665,7 +762,9 @@ msgstr "Kelompokkan Berdasarkan"
 msgid ""
 "How the waived amount is computed: a percentage of the billed amount, a "
 "fixed amount, or full coverage."
-msgstr "Cara jumlah keringanan dihitung: persentase dari jumlah tagihan, jumlah tetap, atau cakupan penuh."
+msgstr ""
+"Cara jumlah keringanan dihitung: persentase dari jumlah tagihan, jumlah "
+"tetap, atau cakupan penuh."
 
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,field_description:ssi_school_fee_waiver.field_school_enrollment__id
@@ -748,9 +847,12 @@ msgstr "Terakhir Diperbarui pada"
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,help:ssi_school_fee_waiver.field_school_fee_waiver__date_end
 msgid ""
-"Last date a payment term must fall on or before to be covered, when Coverage"
-" is Multiple Payment Terms. Empty means no upper bound."
-msgstr "Tanggal paling akhir yang tidak boleh dilampaui sebuah termin pembayaran agar tercakup, bila Cakupan adalah Beberapa Termin Pembayaran. Kosong berarti tanpa batas atas."
+"Last date a payment term must fall on or before to be covered, when Coverage "
+"is Multiple Payment Terms. Empty means no upper bound."
+msgstr ""
+"Tanggal paling akhir yang tidak boleh dilampaui sebuah termin pembayaran "
+"agar tercakup, bila Cakupan adalah Beberapa Termin Pembayaran. Kosong "
+"berarti tanpa batas atas."
 
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,help:ssi_school_fee_waiver.field_school_fee_waiver_schedule__state
@@ -758,7 +860,10 @@ msgid ""
 "Lifecycle of this schedule line. Deliberately a plain stored field, not "
 "computed: moving a line to Skipped is a human decision the system cannot "
 "infer on its own."
-msgstr "Siklus hidup baris jadwal ini. Sengaja dibuat sebagai field tersimpan biasa, bukan hasil perhitungan: memindahkan baris ke Dilewati adalah keputusan manusia yang tidak dapat disimpulkan sistem sendiri."
+msgstr ""
+"Siklus hidup baris jadwal ini. Sengaja dibuat sebagai field tersimpan biasa, "
+"bukan hasil perhitungan: memindahkan baris ke Dilewati adalah keputusan "
+"manusia yang tidak dapat disimpulkan sistem sendiri."
 
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,field_description:ssi_school_fee_waiver.field_school_fee_waiver_schedule__line_id
@@ -804,7 +909,8 @@ msgstr ""
 "\n"
 "* Data tidak aktif tidak dapat dipilih saat membuat transaksi baru\n"
 "* Transaksi dengan data master tidak aktif masih dapat dilihat\n"
-"* Setel data master menjadi tidak aktif jika data master tidak lagi diperlukan,\n"
+"* Setel data master menjadi tidak aktif jika data master tidak lagi "
+"diperlukan,\n"
 "tetapi data master sudah digunakan pada transaksi"
 
 #. module: ssi_school_fee_waiver
@@ -943,6 +1049,16 @@ msgid "Partner"
 msgstr "Mitra"
 
 #. module: ssi_school_fee_waiver
+#: model:ir.model.fields,help:ssi_school_fee_waiver.field_school_fee_waiver__company_partner_id
+msgid ""
+"Partner (res.partner) linked to the document's company\n"
+"\n"
+"* Automatically follows 'company_id.partner_id'.\n"
+"* Used for reporting/printing documents that require the company-level\n"
+"  partner instead of the responsible user's partner."
+msgstr ""
+
+#. module: ssi_school_fee_waiver
 #: model:ir.model.fields,field_description:ssi_school_fee_waiver.field_school_fee_waiver__payment_term_id
 #: model:ir.model.fields,field_description:ssi_school_fee_waiver.field_school_fee_waiver_schedule__payment_term_id
 msgid "Payment Term"
@@ -954,14 +1070,20 @@ msgid ""
 "Payment term this schedule line realizes. Left as a plain, non-required "
 "field so an extension module can give this model its own further source "
 "field instead -- see ``_get_source_term``."
-msgstr "Termin pembayaran yang direalisasikan baris jadwal ini. Sengaja dibiarkan sebagai field biasa yang tidak wajib agar modul ekstensi dapat memberi model ini field sumber lain miliknya -- lihat ``_get_source_term``."
+msgstr ""
+"Termin pembayaran yang direalisasikan baris jadwal ini. Sengaja dibiarkan "
+"sebagai field biasa yang tidak wajib agar modul ekstensi dapat memberi model "
+"ini field sumber lain miliknya -- lihat ``_get_source_term``."
 
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,help:ssi_school_fee_waiver.field_school_fee_waiver__payment_term_id
 msgid ""
 "Payment term this waiver closes out. Required when Coverage is Single "
 "Payment Term; must be empty when Coverage is Multiple Payment Terms."
-msgstr "Termin pembayaran yang diselesaikan keringanan ini. Wajib diisi bila Cakupan adalah Satu Termin Pembayaran; harus kosong bila Cakupan adalah Beberapa Termin Pembayaran."
+msgstr ""
+"Termin pembayaran yang diselesaikan keringanan ini. Wajib diisi bila Cakupan "
+"adalah Satu Termin Pembayaran; harus kosong bila Cakupan adalah Beberapa "
+"Termin Pembayaran."
 
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,field_description:ssi_school_fee_waiver.field_school_fee_waiver_line__percentage
@@ -974,15 +1096,25 @@ msgstr "Persentase"
 msgid ""
 "Percentage of the billed amount waived by this line. Only relevant when "
 "Computation is Percentage."
-msgstr "Persentase dari jumlah tagihan yang diberi keringanan oleh baris ini. Hanya relevan bila Perhitungan adalah Persentase."
+msgstr ""
+"Persentase dari jumlah tagihan yang diberi keringanan oleh baris ini. Hanya "
+"relevan bila Perhitungan adalah Persentase."
 
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,help:ssi_school_fee_waiver.field_school_enrollment_payment_term__fee_waiver_amount_deducted_planned
+#, fuzzy
+#| msgid ""
+#| "Planned amount of the fee waiver already deducted: the sum of Amount "
+#| "Planned of Realized schedule lines. It can exceed the actual deducted "
+#| "amount on a partial deduction."
 msgid ""
-"Planned amount of the fee waiver already deducted: the sum of Amount Planned"
-" of Realized schedule lines. It can exceed the actual deducted amount on a "
-"partial deduction."
-msgstr "Jumlah rencana keringanan biaya yang sudah dipotong: total Jumlah Direncanakan dari baris jadwal berstatus Terealisasi. Bisa melebihi jumlah yang benar-benar terpotong pada potongan sebagian."
+"Planned amount of the fee waiver already deducted: the sum of Amount Planned "
+"of Realized schedule lines. It can exceed the actual deducted amount on a "
+"partial deduction. Zero for a cancelled or voided payment term."
+msgstr ""
+"Jumlah rencana keringanan biaya yang sudah dipotong: total Jumlah "
+"Direncanakan dari baris jadwal berstatus Terealisasi. Bisa melebihi jumlah "
+"yang benar-benar terpotong pada potongan sebagian."
 
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,field_description:ssi_school_fee_waiver.field_school_fee_waiver__policy_template_id
@@ -992,9 +1124,11 @@ msgstr "Templat Kebijakan"
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,help:ssi_school_fee_waiver.field_school_fee_waiver__generate_schedule_ok
 msgid ""
-"Policy that determines whether the per-term waiver schedule may be generated"
-" for this document."
-msgstr "Kebijakan yang menentukan apakah jadwal keringanan per termin boleh dibuat untuk dokumen ini."
+"Policy that determines whether the per-term waiver schedule may be generated "
+"for this document."
+msgstr ""
+"Kebijakan yang menentukan apakah jadwal keringanan per termin boleh dibuat "
+"untuk dokumen ini."
 
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,field_description:ssi_school_fee_waiver.field_school_fee_waiver_line__product_id
@@ -1011,21 +1145,27 @@ msgstr "Kategori Produk"
 msgid ""
 "Product category this line covers. Leave empty when this line covers a "
 "single Product instead."
-msgstr "Kategori produk yang dicakup baris ini. Kosongkan bila baris ini mencakup satu Produk saja."
+msgstr ""
+"Kategori produk yang dicakup baris ini. Kosongkan bila baris ini mencakup "
+"satu Produk saja."
 
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,help:ssi_school_fee_waiver.field_school_fee_waiver_line__product_id
 msgid ""
 "Product this line covers. Leave empty when this line covers a whole Product "
 "Category instead."
-msgstr "Produk yang dicakup baris ini. Kosongkan bila baris ini mencakup seluruh Kategori Produk."
+msgstr ""
+"Produk yang dicakup baris ini. Kosongkan bila baris ini mencakup seluruh "
+"Kategori Produk."
 
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,help:ssi_school_fee_waiver.field_school_fee_waiver__schedule_ids
 msgid ""
-"Realization schedule of this waiver, one line per Line/payment term pairing,"
-" generated by Generate Schedule."
-msgstr "Jadwal realisasi keringanan ini, satu baris untuk setiap pasangan Baris/termin pembayaran, dibuat oleh Buat Jadwal."
+"Realization schedule of this waiver, one line per Line/payment term pairing, "
+"generated by Generate Schedule."
+msgstr ""
+"Jadwal realisasi keringanan ini, satu baris untuk setiap pasangan Baris/"
+"termin pembayaran, dibuat oleh Buat Jadwal."
 
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields.selection,name:ssi_school_fee_waiver.selection__school_fee_waiver_schedule__state__realized
@@ -1080,7 +1220,8 @@ msgid ""
 msgstr ""
 "Kebijakan mulai ulang persetujuan\n"
 "\n"
-"* Jika pengguna aktif dapat melihat dan mengeksekusi tombol 'Mulai Ulang Persetujuan'"
+"* Jika pengguna aktif dapat melihat dan mengeksekusi tombol 'Mulai Ulang "
+"Persetujuan'"
 
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,help:ssi_school_fee_waiver.field_school_fee_waiver__restart_ok
@@ -1108,7 +1249,9 @@ msgstr "Jadwal"
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,help:ssi_school_fee_waiver.field_school_fee_waiver_line__schedule_ids
 msgid "Schedule lines realizing this line, one per matching payment term."
-msgstr "Baris jadwal yang merealisasikan baris ini, satu untuk setiap termin pembayaran yang cocok."
+msgstr ""
+"Baris jadwal yang merealisasikan baris ini, satu untuk setiap termin "
+"pembayaran yang cocok."
 
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields.selection,name:ssi_school_fee_waiver.selection__school_fee_waiver_schedule__state__scheduled
@@ -1185,7 +1328,11 @@ msgid ""
 "Single Payment Term closes out exactly one payment term, selected below. "
 "Multiple Payment Terms repeats this waiver over every payment term of the "
 "billing source that falls within Start Date/End Date."
-msgstr "Satu Termin Pembayaran menyelesaikan tepat satu termin pembayaran, yang dipilih di bawah. Beberapa Termin Pembayaran mengulang keringanan ini pada setiap termin pembayaran milik sumber penagihan yang jatuh dalam rentang Tanggal Mulai/Tanggal Berakhir."
+msgstr ""
+"Satu Termin Pembayaran menyelesaikan tepat satu termin pembayaran, yang "
+"dipilih di bawah. Beberapa Termin Pembayaran mengulang keringanan ini pada "
+"setiap termin pembayaran milik sumber penagihan yang jatuh dalam rentang "
+"Tanggal Mulai/Tanggal Berakhir."
 
 #. module: ssi_school_fee_waiver
 #: model_terms:ir.ui.view,arch_db:ssi_school_fee_waiver.school_fee_waiver_view_form
@@ -1250,11 +1397,59 @@ msgid "The date of this fee waiver document."
 msgstr "Tanggal dokumen keringanan biaya ini."
 
 #. module: ssi_school_fee_waiver
+#: model_terms:ir.ui.view,arch_db:ssi_school_fee_waiver.school_enrollment_payment_term_view_tree
+#: model_terms:ir.ui.view,arch_db:ssi_school_fee_waiver.school_enrollment_view_form
+#, fuzzy
+#| msgid "Fee Waiver Deducted"
+msgid "Total Fee Waiver Deducted"
+msgstr "Keringanan Biaya Terpotong"
+
+#. module: ssi_school_fee_waiver
+#: model_terms:ir.ui.view,arch_db:ssi_school_fee_waiver.school_enrollment_payment_term_view_tree
+#: model_terms:ir.ui.view,arch_db:ssi_school_fee_waiver.school_enrollment_view_form
+#, fuzzy
+#| msgid "Fee Waiver Deducted (Planned)"
+msgid "Total Fee Waiver Deducted (Planned)"
+msgstr "Keringanan Biaya Terpotong (Rencana)"
+
+#. module: ssi_school_fee_waiver
+#: model_terms:ir.ui.view,arch_db:ssi_school_fee_waiver.school_enrollment_payment_term_view_tree
+#: model_terms:ir.ui.view,arch_db:ssi_school_fee_waiver.school_enrollment_view_form
+#, fuzzy
+#| msgid "Fee Waiver Deducted"
+msgid "Total Fee Waiver Deduction Pending"
+msgstr "Keringanan Biaya Terpotong"
+
+#. module: ssi_school_fee_waiver
+#: model_terms:ir.ui.view,arch_db:ssi_school_fee_waiver.school_enrollment_payment_term_view_tree
+#: model_terms:ir.ui.view,arch_db:ssi_school_fee_waiver.school_enrollment_view_form
+#, fuzzy
+#| msgid "School Fee Waiver Line"
+msgid "Total Fee Waiver Planned"
+msgstr "Baris Keringanan Biaya Sekolah"
+
+#. module: ssi_school_fee_waiver
+#: model_terms:ir.ui.view,arch_db:ssi_school_fee_waiver.school_enrollment_payment_term_view_tree
+#: model_terms:ir.ui.view,arch_db:ssi_school_fee_waiver.school_enrollment_view_form
+#, fuzzy
+#| msgid "School Fee Waiver Reason"
+msgid "Total Fee Waiver Reduction"
+msgstr "Alasan Keringanan Biaya Sekolah"
+
+#. module: ssi_school_fee_waiver
 #: model:ir.model.fields,help:ssi_school_fee_waiver.field_school_enrollment_payment_term__fee_waiver_amount
+#, fuzzy
+#| msgid ""
+#| "Total fee waiver given to this payment term: the sum of Amount Planned of "
+#| "Scheduled and Realized schedule lines whose waiver is Running or Finished."
 msgid ""
 "Total fee waiver given to this payment term: the sum of Amount Planned of "
-"Scheduled and Realized schedule lines whose waiver is Running or Finished."
-msgstr "Total keringanan biaya yang diberikan kepada termin pembayaran ini: total Jumlah Direncanakan dari baris jadwal berstatus Terjadwal dan Terealisasi yang keringanannya Berjalan atau Selesai."
+"Scheduled and Realized schedule lines whose waiver is Running or Finished. "
+"Zero for a cancelled or voided payment term."
+msgstr ""
+"Total keringanan biaya yang diberikan kepada termin pembayaran ini: total "
+"Jumlah Direncanakan dari baris jadwal berstatus Terjadwal dan Terealisasi "
+"yang keringanannya Berjalan atau Selesai."
 
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,help:ssi_school_fee_waiver.field_school_fee_waiver__amount_waived
@@ -1262,7 +1457,10 @@ msgid ""
 "Total value of this waiver, computed as the sum of its Schedule lines' "
 "Amount Planned, excluding Skipped and Cancelled lines. Empty until a "
 "Schedule exists -- see Generate Schedule."
-msgstr "Total nilai keringanan ini, dihitung sebagai jumlah Jumlah Direncanakan dari baris Jadwalnya, tidak termasuk baris Dilewati dan Dibatalkan. Kosong sampai Jadwal dibuat -- lihat Buat Jadwal."
+msgstr ""
+"Total nilai keringanan ini, dihitung sebagai jumlah Jumlah Direncanakan dari "
+"baris Jadwalnya, tidak termasuk baris Dilewati dan Dibatalkan. Kosong sampai "
+"Jadwal dibuat -- lihat Buat Jadwal."
 
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,help:ssi_school_fee_waiver.field_school_fee_waiver__name
@@ -1273,16 +1471,19 @@ msgid ""
 "* Leave '/' to automatically generate number\n"
 "* Change '/' into any number/identifier to manually assign number.\n"
 "  Manual number assignment can be done in 'Draft' state\n"
-"  Only user with 'Can Manualy Assign Number' policy can manually assign number.\n"
+"  Only user with 'Can Manualy Assign Number' policy can manually assign "
+"number.\n"
 "* Transaction with number other than '/' can not be deleted."
 msgstr ""
 "Nomor transaksi/dokumen\n"
 "\n"
 "* Pengenal unik transaksi\n"
 "* Biarkan '/' untuk menghasilkan nomor secara otomatis\n"
-"* Ubah '/' menjadi nomor/pengenal apa pun untuk menetapkan nomor secara manual.\n"
+"* Ubah '/' menjadi nomor/pengenal apa pun untuk menetapkan nomor secara "
+"manual.\n"
 "  Penetapan nomor manual dapat dilakukan pada status 'Draf'\n"
-"  Hanya pengguna dengan kebijakan 'Dapat Menetapkan Nomor Manual' yang dapat menetapkan nomor secara manual.\n"
+"  Hanya pengguna dengan kebijakan 'Dapat Menetapkan Nomor Manual' yang dapat "
+"menetapkan nomor secara manual.\n"
 "* Transaksi dengan nomor selain '/' tidak dapat dihapus."
 
 #. module: ssi_school_fee_waiver
@@ -1341,7 +1542,8 @@ msgid ""
 msgstr ""
 "Pengguna yang bertanggung jawab meninjau dokumen\n"
 "\n"
-"* Kecuali dikonfigurasi untuk menyetujui, pemeriksa tidak sama dengan penyetuju"
+"* Kecuali dikonfigurasi untuk menyetujui, pemeriksa tidak sama dengan "
+"penyetuju"
 
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,help:ssi_school_fee_waiver.field_school_fee_waiver__active_approver_user_ids
@@ -1367,7 +1569,8 @@ msgstr "Keringanan"
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,help:ssi_school_fee_waiver.field_school_fee_waiver_schedule__line_id
 msgid "Waiver line this schedule line realizes one term of."
-msgstr "Baris keringanan yang direalisasikan satu termin oleh baris jadwal ini."
+msgstr ""
+"Baris keringanan yang direalisasikan satu termin oleh baris jadwal ini."
 
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,field_description:ssi_school_fee_waiver.field_school_fee_waiver__website_message_ids
@@ -1382,3 +1585,19 @@ msgstr "Pesan Situs Web"
 #: model:ir.model.fields,help:ssi_school_fee_waiver.field_school_fee_waiver_type__website_message_ids
 msgid "Website communication history"
 msgstr "Riwayat komunikasi situs web"
+
+#. module: ssi_school_fee_waiver
+#: model:ir.model.fields,help:ssi_school_fee_waiver.field_school_fee_waiver__state
+msgid ""
+"Workflow status of the document\n"
+"\n"
+"* 'draft' is the only base state provided by this mixin.\n"
+"* Other states (e.g. confirmed, done, cancel) are added by derivative mixin\n"
+"  modules (such as confirm/done/cancel mixins) via 'selection_add'."
+msgstr ""
+
+#~ msgid "Fee Waiver Amount"
+#~ msgstr "Jumlah Keringanan Biaya"
+
+#~ msgid "Fee Waiver Not Yet Deducted"
+#~ msgstr "Keringanan Biaya Belum Terpotong"
