@@ -309,6 +309,9 @@ scenarios:
           fee_waiver_amount:
             type: "value"
             expected: 500000.0
+          fee_waiver_amount_reduction:
+            type: "value"
+            expected: 500000.0
           fee_waiver_amount_deducted:
             type: "value"
             expected: 0.0
@@ -331,6 +334,9 @@ scenarios:
         target: "ft1_term2"
         asserts:
           fee_waiver_amount:
+            type: "value"
+            expected: 500000.0
+          fee_waiver_amount_reduction:
             type: "value"
             expected: 500000.0
           fee_waiver_amount_deducted:
@@ -357,6 +363,9 @@ scenarios:
           fee_waiver_amount:
             type: "value"
             expected: 500000.0
+          fee_waiver_amount_reduction:
+            type: "value"
+            expected: 250000.0
           fee_waiver_amount_deducted:
             type: "value"
             expected: 250000.0
@@ -384,6 +393,9 @@ scenarios:
           fee_waiver_amount:
             type: "value"
             expected: 0.0
+          fee_waiver_amount_reduction:
+            type: "value"
+            expected: 0.0
           fee_waiver_amount_deducted:
             type: "value"
             expected: 0.0
@@ -399,6 +411,9 @@ scenarios:
         target: "ft1_term1"
         asserts:
           fee_waiver_amount:
+            type: "value"
+            expected: 500000.0
+          fee_waiver_amount_reduction:
             type: "value"
             expected: 500000.0
           fee_waiver_amount_deducted:
