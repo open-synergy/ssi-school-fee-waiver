@@ -345,3 +345,155 @@ scenarios:
           amount_net:
             type: "value"
             expected: 2250000.0
+
+      - step: "Header equals the term sum: Payment Term 1 share"
+        action: "assert"
+        target: "term1"
+        asserts:
+          fee_waiver_amount_reduction:
+            type: "value"
+            expected: 500000.0
+          fee_waiver_amount:
+            type: "value"
+            expected: 500000.0
+          fee_waiver_amount_deducted:
+            type: "value"
+            expected: 0.0
+          fee_waiver_amount_deducted_planned:
+            type: "value"
+            expected: 0.0
+          fee_waiver_amount_undeducted:
+            type: "value"
+            expected: 500000.0
+
+      - step: "Header equals the term sum: Payment Term 2 share"
+        action: "assert"
+        target: "term2"
+        asserts:
+          fee_waiver_amount_reduction:
+            type: "value"
+            expected: 250000.0
+          fee_waiver_amount:
+            type: "value"
+            expected: 500000.0
+          fee_waiver_amount_deducted:
+            type: "value"
+            expected: 250000.0
+          fee_waiver_amount_deducted_planned:
+            type: "value"
+            expected: 500000.0
+          fee_waiver_amount_undeducted:
+            type: "value"
+            expected: 0.0
+
+      - step: "Header equals the term sum: Payment Term 3 share"
+        action: "assert"
+        target: "term3"
+        asserts:
+          fee_waiver_amount_reduction:
+            type: "value"
+            expected: 0.0
+          fee_waiver_amount:
+            type: "value"
+            expected: 0.0
+          fee_waiver_amount_deducted:
+            type: "value"
+            expected: 0.0
+          fee_waiver_amount_deducted_planned:
+            type: "value"
+            expected: 0.0
+          fee_waiver_amount_undeducted:
+            type: "value"
+            expected: 0.0
+
+      # ── Negative: voided and cancelled terms carry nothing ──────
+      - step: "Find the only detail line of Payment Term 2"
+        action: "search"
+        model: "school_admission_payment_term_detail"
+        domain: [["term_id", "=", "REC: term2.id"]]
+        save_as: "term2_detail"
+        limit: 1
+
+      - step: "Void the only detail line of Payment Term 2"
+        action: "write"
+        target: "term2_detail"
+        values:
+          voided: true
+
+      - step: "Voided term: all five fee waiver amounts are zero"
+        action: "assert"
+        target: "term2"
+        asserts:
+          state:
+            type: "value"
+            expected: "voided"
+          fee_waiver_amount_reduction:
+            type: "value"
+            expected: 0.0
+          fee_waiver_amount:
+            type: "value"
+            expected: 0.0
+          fee_waiver_amount_deducted:
+            type: "value"
+            expected: 0.0
+          fee_waiver_amount_deducted_planned:
+            type: "value"
+            expected: 0.0
+          fee_waiver_amount_undeducted:
+            type: "value"
+            expected: 0.0
+
+      - step: "Header drops by the voided term amounts"
+        action: "assert"
+        target: "admission1"
+        asserts:
+          amount_total:
+            type: "value"
+            expected: 2000000.0
+          amount_fee_waiver:
+            type: "value"
+            expected: 500000.0
+          amount_fee_waiver_deducted:
+            type: "value"
+            expected: 0.0
+          amount_fee_waiver_undeducted:
+            type: "value"
+            expected: 500000.0
+          amount_deduction:
+            type: "value"
+            expected: 500000.0
+          amount_deducted:
+            type: "value"
+            expected: 0.0
+          amount_net:
+            type: "value"
+            expected: 1500000.0
+
+      - step: "Cancel the admission"
+        action: "write"
+        target: "admission1"
+        values:
+          state: "cancel"
+
+      - step: "Cancelled term with a Scheduled line: all five are zero"
+        action: "assert"
+        target: "term1"
+        asserts:
+          state:
+            type: "value"
+            expected: "cancelled"
+          fee_waiver_amount_reduction:
+            type: "value"
+            expected: 0.0
+          fee_waiver_amount:
+            type: "value"
+            expected: 0.0
+          fee_waiver_amount_deducted:
+            type: "value"
+            expected: 0.0
+          fee_waiver_amount_deducted_planned:
+            type: "value"
+            expected: 0.0
+          fee_waiver_amount_undeducted:
+            type: "value"
+            expected: 0.0

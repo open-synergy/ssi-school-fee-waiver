@@ -13,10 +13,36 @@
     <field name="arch" type="xml">
         <data>
             <xpath expr="//field[@name='amount_total']" position="after">
-                <field name="fee_waiver_amount" optional="hide" />
-                <field name="fee_waiver_amount_deducted" optional="hide" />
-                <field name="fee_waiver_amount_deducted_planned" optional="hide" />
-                <field name="fee_waiver_amount_undeducted" optional="hide" />
+                <field
+                        name="fee_waiver_amount_reduction"
+                        optional="hide"
+                        sum="Total Fee Waiver Reduction"
+                        groups="ssi_school_fee_waiver.school_fee_waiver_viewer_group"
+                    />
+                <field
+                        name="fee_waiver_amount_deducted"
+                        optional="hide"
+                        sum="Total Fee Waiver Deducted"
+                        groups="ssi_school_fee_waiver.school_fee_waiver_viewer_group"
+                    />
+                <field
+                        name="fee_waiver_amount_undeducted"
+                        optional="hide"
+                        sum="Total Fee Waiver Deduction Pending"
+                        groups="ssi_school_fee_waiver.school_fee_waiver_viewer_group"
+                    />
+                <field
+                        name="fee_waiver_amount"
+                        optional="hide"
+                        sum="Total Fee Waiver Planned"
+                        groups="ssi_school_fee_waiver.school_fee_waiver_viewer_group"
+                    />
+                <field
+                        name="fee_waiver_amount_deducted_planned"
+                        optional="hide"
+                        sum="Total Fee Waiver Deducted (Planned)"
+                        groups="ssi_school_fee_waiver.school_fee_waiver_viewer_group"
+                    />
             </xpath>
         </data>
     </field>
@@ -40,6 +66,7 @@
                     >
                     <group name="fee_waiver_amount_group" colspan="4" col="2">
                         <group name="fee_waiver_amount_left" colspan="1" col="2">
+                            <field name="fee_waiver_amount_reduction" />
                             <field name="fee_waiver_amount" />
                             <field name="fee_waiver_amount_undeducted" />
                         </group>
