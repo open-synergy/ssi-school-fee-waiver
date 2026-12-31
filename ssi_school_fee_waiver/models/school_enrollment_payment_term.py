@@ -8,7 +8,9 @@ from odoo.exceptions import UserError
 
 class SchoolEnrollmentPaymentTerm(models.Model):
     # Extension of the enrollment payment term: refuses deleting a
-    # term that a fee waiver or one of its Schedule lines refers to.
+    # term that a fee waiver or one of its Schedule lines refers to,
+    # summarizes the fee waiver of the term and feeds it into the
+    # deduction hooks of the payment term.
     _name = "school_enrollment_payment_term"
     _inherit = [
         "school_enrollment_payment_term",
@@ -21,15 +23,28 @@ class SchoolEnrollmentPaymentTerm(models.Model):
         readonly=True,
         help="Fee waiver schedule lines that target this payment term.",
     )
-    fee_waiver_amount = fields.Monetary(
-        string="Fee Waiver Amount",
+    fee_waiver_amount_reduction = fields.Monetary(
+        string="Fee Waiver Reduction",
         currency_field="currency_id",
         compute="_compute_fee_waiver_amount",
         store=True,
         compute_sudo=True,
+        groups="ssi_school_fee_waiver.school_fee_waiver_viewer_group",
+        help="Effective fee waiver of this payment term: Fee Waiver "
+        "Deducted plus Fee Waiver Deduction Pending. Zero for a "
+        "cancelled or voided payment term.",
+    )
+    fee_waiver_amount = fields.Monetary(
+        string="Fee Waiver Planned",
+        currency_field="currency_id",
+        compute="_compute_fee_waiver_amount",
+        store=True,
+        compute_sudo=True,
+        groups="ssi_school_fee_waiver.school_fee_waiver_viewer_group",
         help="Total fee waiver given to this payment term: the sum of "
         "Amount Planned of Scheduled and Realized schedule lines whose "
-        "waiver is Running or Finished.",
+        "waiver is Running or Finished. Zero for a cancelled or voided "
+        "payment term.",
     )
     fee_waiver_amount_deducted = fields.Monetary(
         string="Fee Waiver Deducted",
@@ -37,8 +52,10 @@ class SchoolEnrollmentPaymentTerm(models.Model):
         compute="_compute_fee_waiver_amount",
         store=True,
         compute_sudo=True,
+        groups="ssi_school_fee_waiver.school_fee_waiver_viewer_group",
         help="Fee waiver already deducted: the sum of Amount Realized "
-        "of Realized schedule lines.",
+        "of Realized schedule lines. Zero for a cancelled or voided "
+        "payment term.",
     )
     fee_waiver_amount_deducted_planned = fields.Monetary(
         string="Fee Waiver Deducted (Planned)",
@@ -46,22 +63,27 @@ class SchoolEnrollmentPaymentTerm(models.Model):
         compute="_compute_fee_waiver_amount",
         store=True,
         compute_sudo=True,
+        groups="ssi_school_fee_waiver.school_fee_waiver_viewer_group",
         help="Planned amount of the fee waiver already deducted: the "
         "sum of Amount Planned of Realized schedule lines. It can "
-        "exceed the actual deducted amount on a partial deduction.",
+        "exceed the actual deducted amount on a partial deduction. "
+        "Zero for a cancelled or voided payment term.",
     )
     fee_waiver_amount_undeducted = fields.Monetary(
-        string="Fee Waiver Not Yet Deducted",
+        string="Fee Waiver Deduction Pending",
         currency_field="currency_id",
         compute="_compute_fee_waiver_amount",
         store=True,
         compute_sudo=True,
+        groups="ssi_school_fee_waiver.school_fee_waiver_viewer_group",
         help="Fee waiver still waiting for deduction: the sum of "
         "Amount Planned of Scheduled schedule lines whose waiver is "
-        "Running or Finished.",
+        "Running or Finished. Zero for a cancelled or voided payment "
+        "term.",
     )
 
     @api.depends(
+        "state",
         "fee_waiver_schedule_ids.state",
         "fee_waiver_schedule_ids.amount_planned",
         "fee_waiver_schedule_ids.amount_realized",
@@ -73,10 +95,12 @@ class SchoolEnrollmentPaymentTerm(models.Model):
         Only schedule lines whose waiver is ``open`` or ``done``
         count. Draft, Skipped and Cancelled schedule lines are
         ignored; the unrealized remainder of a partial deduction is
-        not counted as not yet deducted, since a Realized line can
-        not be deducted again.
+        not counted as pending deduction, since a Realized line can
+        not be deducted again. A ``cancelled`` or ``voided`` payment
+        term gets zero in every field. The reduction is the deducted
+        amount plus the pending amount.
 
-        :return: nothing; assigns the four ``fee_waiver_amount*``
+        :return: nothing; assigns the five ``fee_waiver_amount*``
             fields
         """
         for record in self:
@@ -84,7 +108,10 @@ class SchoolEnrollmentPaymentTerm(models.Model):
             deducted = 0.0
             deducted_planned = 0.0
             undeducted = 0.0
-            for schedule in record.fee_waiver_schedule_ids:
+            schedules = record.fee_waiver_schedule_ids
+            if record.state in ("cancelled", "voided"):
+                schedules = schedules.browse()
+            for schedule in schedules:
                 if schedule.waiver_id.state not in ("open", "done"):
                     continue
                 if schedule.state == "scheduled":
@@ -94,10 +121,44 @@ class SchoolEnrollmentPaymentTerm(models.Model):
                     total += schedule.amount_planned
                     deducted += schedule.amount_realized
                     deducted_planned += schedule.amount_planned
+            record.fee_waiver_amount_reduction = deducted + undeducted
             record.fee_waiver_amount = total
             record.fee_waiver_amount_deducted = deducted
             record.fee_waiver_amount_deducted_planned = deducted_planned
             record.fee_waiver_amount_undeducted = undeducted
+
+    def _get_amount_deduction(self):
+        """Add the fee waiver to the effective deduction of the term.
+
+        :return: Deduction of the base modules plus
+            ``fee_waiver_amount_reduction``.
+        :rtype: float
+        """
+        self.ensure_one()
+        result = super()._get_amount_deduction()
+        return result + self.fee_waiver_amount_reduction
+
+    def _get_amount_deducted(self):
+        """Add the deducted fee waiver to the deducted amount.
+
+        :return: Deducted amount of the base modules plus
+            ``fee_waiver_amount_deducted``.
+        :rtype: float
+        """
+        self.ensure_one()
+        result = super()._get_amount_deducted()
+        return result + self.fee_waiver_amount_deducted
+
+    @api.depends(
+        "fee_waiver_amount_reduction",
+        "fee_waiver_amount_deducted",
+    )
+    def _compute_amount_deduction(self):
+        """Recompute the term deduction when the fee waiver changes.
+
+        :return: None
+        """
+        super()._compute_amount_deduction()
 
     def _check_fee_waiver_reference(self):
         """Reject deleting a payment term referred to by a fee waiver.

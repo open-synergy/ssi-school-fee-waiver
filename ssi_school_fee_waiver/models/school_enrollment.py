@@ -25,60 +25,63 @@ class SchoolEnrollment(models.Model):
         compute_sudo=True,
         groups="ssi_school_fee_waiver.school_fee_waiver_viewer_group",
         help="Fee waiver already deducted from the invoices: the sum "
-        "of Fee Waiver Deducted of the counted payment terms.",
+        "of Fee Waiver Deducted of the payment terms.",
     )
     amount_fee_waiver_undeducted = fields.Monetary(
-        string="Fee Waiver Not Yet Deducted",
+        string="Fee Waiver Deduction Pending",
         currency_field="currency_id",
         compute="_compute_amount_fee_waiver",
         store=True,
         compute_sudo=True,
         groups="ssi_school_fee_waiver.school_fee_waiver_viewer_group",
         help="Fee waiver still waiting for deduction: the sum of Fee "
-        "Waiver Not Yet Deducted of the counted payment terms.",
+        "Waiver Deduction Pending of the payment terms.",
     )
     amount_fee_waiver = fields.Monetary(
-        string="Fee Waiver Amount",
+        string="Fee Waiver Reduction",
         currency_field="currency_id",
         compute="_compute_amount_fee_waiver",
         store=True,
         compute_sudo=True,
         groups="ssi_school_fee_waiver.school_fee_waiver_viewer_group",
-        help="Effective fee waiver of this enrollment: Fee Waiver "
-        "Deducted plus Fee Waiver Not Yet Deducted. The unrealized "
+        help="Effective fee waiver of this enrollment: the sum of Fee "
+        "Waiver Reduction of the payment terms. The unrealized "
         "remainder of a partially deducted schedule is not counted, "
         "because it is billed to the student, so this amount can be "
-        "lower than the sum of Fee Waiver Amount of the payment terms.",
+        "lower than the sum of Fee Waiver Planned of the payment terms.",
     )
 
     @api.depends(
-        "payment_term_ids.state",
+        "payment_term_ids.fee_waiver_amount_reduction",
         "payment_term_ids.fee_waiver_amount_deducted",
         "payment_term_ids.fee_waiver_amount_undeducted",
     )
     def _compute_amount_fee_waiver(self):
-        """Summarize the fee waiver of the counted payment terms.
+        """Sum the fee waiver amounts of the payment terms.
 
-        Payment terms whose state is ``cancelled`` or ``voided`` are
-        not counted, the same filter as ``amount_total``.
+        No state filter is applied: a ``cancelled`` or ``voided``
+        payment term already carries zero.
 
         :return: None
         """
         for record in self:
+            amount_reduction = 0.0
             amount_deducted = 0.0
             amount_undeducted = 0.0
-            counted_terms = record.payment_term_ids.filtered(
-                lambda term: term.state not in ("cancelled", "voided")
-            )
-            for term in counted_terms:
+            for term in record.payment_term_ids:
+                amount_reduction += term.fee_waiver_amount_reduction
                 amount_deducted += term.fee_waiver_amount_deducted
                 amount_undeducted += term.fee_waiver_amount_undeducted
+            record.amount_fee_waiver = amount_reduction
             record.amount_fee_waiver_deducted = amount_deducted
             record.amount_fee_waiver_undeducted = amount_undeducted
-            record.amount_fee_waiver = amount_deducted + amount_undeducted
 
     def _get_amount_deduction(self):
         """Add the fee waiver to the total effective deduction.
+
+        Compatibility bridge for ssi-school 14.0 before
+        open-synergy/ssi-school#530, which sums the payment term
+        hooks instead; this header hook is not called afterwards.
 
         :return: Deduction of the base modules plus ``amount_fee_waiver``.
         :rtype: float
@@ -89,6 +92,10 @@ class SchoolEnrollment(models.Model):
 
     def _get_amount_deducted(self):
         """Add the deducted fee waiver to the deducted amount.
+
+        Compatibility bridge for ssi-school 14.0 before
+        open-synergy/ssi-school#530, which sums the payment term
+        hooks instead; this header hook is not called afterwards.
 
         :return: Deducted amount of the base modules plus
             ``amount_fee_waiver_deducted``.
@@ -104,6 +111,10 @@ class SchoolEnrollment(models.Model):
     )
     def _compute_amount_deduction(self):
         """Recompute the billing breakdown when the fee waiver changes.
+
+        Compatibility bridge for ssi-school 14.0 before
+        open-synergy/ssi-school#530; the header breakdown no longer
+        depends on these fields afterwards.
 
         :return: None
         """
