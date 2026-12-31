@@ -423,10 +423,17 @@ msgstr ""
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,help:ssi_school_fee_waiver.field_school_enrollment__amount_fee_waiver
 msgid ""
-"Effective fee waiver of this enrollment: Fee Waiver Deducted plus Fee Waiver"
-" Not Yet Deducted. The unrealized remainder of a partially deducted schedule"
+"Effective fee waiver of this enrollment: the sum of Fee Waiver Reduction of "
+"the payment terms. The unrealized remainder of a partially deducted schedule"
 " is not counted, because it is billed to the student, so this amount can be "
-"lower than the sum of Fee Waiver Amount of the payment terms."
+"lower than the sum of Fee Waiver Planned of the payment terms."
+msgstr ""
+
+#. module: ssi_school_fee_waiver
+#: model:ir.model.fields,help:ssi_school_fee_waiver.field_school_enrollment_payment_term__fee_waiver_amount_reduction
+msgid ""
+"Effective fee waiver of this payment term: Fee Waiver Deducted plus Fee "
+"Waiver Deduction Pending. Zero for a cancelled or voided payment term."
 msgstr ""
 
 #. module: ssi_school_fee_waiver
@@ -459,12 +466,6 @@ msgid "Fee Waiver"
 msgstr ""
 
 #. module: ssi_school_fee_waiver
-#: model:ir.model.fields,field_description:ssi_school_fee_waiver.field_school_enrollment__amount_fee_waiver
-#: model:ir.model.fields,field_description:ssi_school_fee_waiver.field_school_enrollment_payment_term__fee_waiver_amount
-msgid "Fee Waiver Amount"
-msgstr ""
-
-#. module: ssi_school_fee_waiver
 #: model:ir.model.fields,field_description:ssi_school_fee_waiver.field_school_enrollment__amount_fee_waiver_deducted
 #: model:ir.model.fields,field_description:ssi_school_fee_waiver.field_school_enrollment_payment_term__fee_waiver_amount_deducted
 msgid "Fee Waiver Deducted"
@@ -478,7 +479,12 @@ msgstr ""
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,field_description:ssi_school_fee_waiver.field_school_enrollment__amount_fee_waiver_undeducted
 #: model:ir.model.fields,field_description:ssi_school_fee_waiver.field_school_enrollment_payment_term__fee_waiver_amount_undeducted
-msgid "Fee Waiver Not Yet Deducted"
+msgid "Fee Waiver Deduction Pending"
+msgstr ""
+
+#. module: ssi_school_fee_waiver
+#: model:ir.model.fields,field_description:ssi_school_fee_waiver.field_school_enrollment_payment_term__fee_waiver_amount
+msgid "Fee Waiver Planned"
 msgstr ""
 
 #. module: ssi_school_fee_waiver
@@ -490,6 +496,12 @@ msgstr ""
 #: model:ir.actions.act_window,name:ssi_school_fee_waiver.school_fee_waiver_reason_action
 #: model:ir.ui.menu,name:ssi_school_fee_waiver.school_fee_waiver_reason_menu
 msgid "Fee Waiver Reasons"
+msgstr ""
+
+#. module: ssi_school_fee_waiver
+#: model:ir.model.fields,field_description:ssi_school_fee_waiver.field_school_enrollment__amount_fee_waiver
+#: model:ir.model.fields,field_description:ssi_school_fee_waiver.field_school_enrollment_payment_term__fee_waiver_amount_reduction
+msgid "Fee Waiver Reduction"
 msgstr ""
 
 #. module: ssi_school_fee_waiver
@@ -518,14 +530,14 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_fee_waiver.field_school_enrollment__amount_fee_waiver_deducted
 msgid ""
 "Fee waiver already deducted from the invoices: the sum of Fee Waiver "
-"Deducted of the counted payment terms."
+"Deducted of the payment terms."
 msgstr ""
 
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,help:ssi_school_fee_waiver.field_school_enrollment_payment_term__fee_waiver_amount_deducted
 msgid ""
 "Fee waiver already deducted: the sum of Amount Realized of Realized schedule"
-" lines."
+" lines. Zero for a cancelled or voided payment term."
 msgstr ""
 
 #. module: ssi_school_fee_waiver
@@ -544,14 +556,15 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_fee_waiver.field_school_enrollment_payment_term__fee_waiver_amount_undeducted
 msgid ""
 "Fee waiver still waiting for deduction: the sum of Amount Planned of "
-"Scheduled schedule lines whose waiver is Running or Finished."
+"Scheduled schedule lines whose waiver is Running or Finished. Zero for a "
+"cancelled or voided payment term."
 msgstr ""
 
 #. module: ssi_school_fee_waiver
 #: model:ir.model.fields,help:ssi_school_fee_waiver.field_school_enrollment__amount_fee_waiver_undeducted
 msgid ""
-"Fee waiver still waiting for deduction: the sum of Fee Waiver Not Yet "
-"Deducted of the counted payment terms."
+"Fee waiver still waiting for deduction: the sum of Fee Waiver Deduction "
+"Pending of the payment terms."
 msgstr ""
 
 #. module: ssi_school_fee_waiver
@@ -958,7 +971,7 @@ msgstr ""
 msgid ""
 "Planned amount of the fee waiver already deducted: the sum of Amount Planned"
 " of Realized schedule lines. It can exceed the actual deducted amount on a "
-"partial deduction."
+"partial deduction. Zero for a cancelled or voided payment term."
 msgstr ""
 
 #. module: ssi_school_fee_waiver
@@ -1211,10 +1224,41 @@ msgid "The date of this fee waiver document."
 msgstr ""
 
 #. module: ssi_school_fee_waiver
+#: model_terms:ir.ui.view,arch_db:ssi_school_fee_waiver.school_enrollment_payment_term_view_tree
+#: model_terms:ir.ui.view,arch_db:ssi_school_fee_waiver.school_enrollment_view_form
+msgid "Total Fee Waiver Deducted"
+msgstr ""
+
+#. module: ssi_school_fee_waiver
+#: model_terms:ir.ui.view,arch_db:ssi_school_fee_waiver.school_enrollment_payment_term_view_tree
+#: model_terms:ir.ui.view,arch_db:ssi_school_fee_waiver.school_enrollment_view_form
+msgid "Total Fee Waiver Deducted (Planned)"
+msgstr ""
+
+#. module: ssi_school_fee_waiver
+#: model_terms:ir.ui.view,arch_db:ssi_school_fee_waiver.school_enrollment_payment_term_view_tree
+#: model_terms:ir.ui.view,arch_db:ssi_school_fee_waiver.school_enrollment_view_form
+msgid "Total Fee Waiver Deduction Pending"
+msgstr ""
+
+#. module: ssi_school_fee_waiver
+#: model_terms:ir.ui.view,arch_db:ssi_school_fee_waiver.school_enrollment_payment_term_view_tree
+#: model_terms:ir.ui.view,arch_db:ssi_school_fee_waiver.school_enrollment_view_form
+msgid "Total Fee Waiver Planned"
+msgstr ""
+
+#. module: ssi_school_fee_waiver
+#: model_terms:ir.ui.view,arch_db:ssi_school_fee_waiver.school_enrollment_payment_term_view_tree
+#: model_terms:ir.ui.view,arch_db:ssi_school_fee_waiver.school_enrollment_view_form
+msgid "Total Fee Waiver Reduction"
+msgstr ""
+
+#. module: ssi_school_fee_waiver
 #: model:ir.model.fields,help:ssi_school_fee_waiver.field_school_enrollment_payment_term__fee_waiver_amount
 msgid ""
 "Total fee waiver given to this payment term: the sum of Amount Planned of "
-"Scheduled and Realized schedule lines whose waiver is Running or Finished."
+"Scheduled and Realized schedule lines whose waiver is Running or Finished. "
+"Zero for a cancelled or voided payment term."
 msgstr ""
 
 #. module: ssi_school_fee_waiver
