@@ -16,7 +16,7 @@ class TestSchoolFeeWaiverAdmissionPaymentTerm(YamlTransactionCase):
 
         Covers an Open waiver with nothing deducted, a fully and a
         partially deducted schedule line, and a Skipped schedule
-        line, checking the four ``fee_waiver_amount*`` fields.
+        line, checking the five ``fee_waiver_amount*`` fields.
         """
         self.run_yaml_scenario(
             "test_data_school_fee_waiver_admission_payment_term.yaml"

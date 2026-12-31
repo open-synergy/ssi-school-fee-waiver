@@ -220,6 +220,9 @@ scenarios:
         action: "assert"
         target: "term1a"
         asserts:
+          fee_waiver_amount_reduction:
+            type: "value"
+            expected: 0.0
           fee_waiver_amount:
             type: "value"
             expected: 0.0
@@ -274,10 +277,13 @@ scenarios:
             check: "count"
             expected_count: 1
 
-      - step: "Open waiver, nothing deducted: all planned amount is not yet deducted"
+      - step: "Open waiver, nothing deducted: all planned amount is pending deduction"
         action: "assert"
         target: "term1a"
         asserts:
+          fee_waiver_amount_reduction:
+            type: "value"
+            expected: 500000.0
           fee_waiver_amount:
             type: "value"
             expected: 500000.0
@@ -302,6 +308,9 @@ scenarios:
         action: "assert"
         target: "term1b"
         asserts:
+          fee_waiver_amount_reduction:
+            type: "value"
+            expected: 500000.0
           fee_waiver_amount:
             type: "value"
             expected: 500000.0
@@ -326,6 +335,9 @@ scenarios:
         action: "assert"
         target: "term1c"
         asserts:
+          fee_waiver_amount_reduction:
+            type: "value"
+            expected: 250000.0
           fee_waiver_amount:
             type: "value"
             expected: 500000.0
@@ -349,10 +361,13 @@ scenarios:
             type: "value"
             expected: "skipped"
 
-      - step: "Skipped schedule: all four amounts are zero"
+      - step: "Skipped schedule: all five amounts are zero"
         action: "assert"
         target: "term1a"
         asserts:
+          fee_waiver_amount_reduction:
+            type: "value"
+            expected: 0.0
           fee_waiver_amount:
             type: "value"
             expected: 0.0
@@ -370,6 +385,9 @@ scenarios:
         action: "assert"
         target: "term1b"
         asserts:
+          fee_waiver_amount_reduction:
+            type: "value"
+            expected: 500000.0
           fee_waiver_amount:
             type: "value"
             expected: 500000.0

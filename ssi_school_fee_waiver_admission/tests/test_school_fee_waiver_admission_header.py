@@ -14,8 +14,9 @@ class TestSchoolFeeWaiverAdmissionHeader(YamlTransactionCase):
     def test_school_fee_waiver_admission_header(self):
         """Run the admission header fee waiver scenario.
 
-        Covers an Open waiver, a partially deducted schedule line
-        and a Skipped schedule line, checking the fee waiver fields
-        and the deduction hooks of the admission.
+        Covers an Open waiver, a partially deducted schedule line,
+        a Skipped schedule line, a voided payment term and a
+        cancelled admission, checking that the header amounts equal
+        the payment term sums and feed the deduction hooks.
         """
         self.run_yaml_scenario("test_data_school_fee_waiver_admission_header.yaml")
